@@ -1,0 +1,26 @@
+{
+  "name": "smart_playlist",
+  "version": "2.1.1",
+  "description": "Generates a playlist from your music library with rules for genres, years and how often artists/albums repeat.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"no tests\" && exit 0"
+  },
+  "author": "Community",
+  "license": "MIT",
+  "volumio_info": {
+    "prettyName": "Smart Playlist",
+    "plugin_type": "miscellanea",
+    "architectures": [
+      "amd64",
+      "armhf"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "icon": "fa-random",
+    "boot_priority": 10,
+    "details": "Builds a playlist from your library on its own web page: tick genres to include or exclude in a dropdown, choose years or an era, and limit tracks per artist, tracks per album and albums per artist. Preview before saving.",
+    "changelog": "2.1.1 - Playlist name field: real dropdown listing all saved playlists; 2.1.0 - All text in 20 languages, Back to Volumio button; 2.0.0 - Own playlist builder page with a multi-select genre dropdown; 1.5.0 - One switch per genre (include/exclude), typed fields as fallback; 1.4.0 - Genre dropdowns (typed fields as fallback); 1.3.1 - One settings block with a single Save & generate button; 1.3.0 - Back to typed genres with a one-line list of available genres; 1.2.0 - Genre dropdowns, robust genre lookup, library test button; 1.1.0 - Genre switches, playlist dropdown that protects existing playlists; 1.0.0 - Initial release"
+  }
+}
