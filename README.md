@@ -34,7 +34,7 @@ volumio plugin install
 
 update:
 ```bash
-cd ..
+cd ~
 cd smart_playlist
 git pull
 volumio plugin update
