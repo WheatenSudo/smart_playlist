@@ -27,7 +27,7 @@ the playlist when you press **Save**. It is saved as a normal Volumio playlist (
 On the Volumio device (SSH):
 
 ```bash
-git clone [ttps://github.com/<your-user>/volumio-smart-playlist.git
+git clone https://github.com/<your-user>/volumio-smart-playlist.git
 cd smart_playlist
 volumio plugin install
 ```
