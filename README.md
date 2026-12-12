@@ -27,9 +27,19 @@ the playlist when you press **Save**. It is saved as a normal Volumio playlist (
 On the Volumio device (SSH):
 
 ```bash
-git clone https://github.com/<your-user>/volumio-smart-playlist.git smart_playlist
+git clone [ttps://github.com/<your-user>/volumio-smart-playlist.git
 cd smart_playlist
 volumio plugin install
+```
+
+update:
+```bash
+cd ..
+cd smart_playlist
+git pull
+volumio plugin update
+cd ~
+sudo systemctl restart volumio
 ```
 
 Then enable **Smart Playlist** under **Plugins -> Installed plugins**. Manual install: copy the folder to
