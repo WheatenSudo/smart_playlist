@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Afspeellijst niet gevonden",
   "W_PL_LIST": "Bestaande afspeellijsten: {n}",
   "W_PL_NONE": "Nog geen afspeellijsten",
-  "W_PL_SHOW": "Bestaande afspeellijsten tonen"
+  "W_PL_SHOW": "Bestaande afspeellijsten tonen",
+  "W_AVOID": "Nummers uit mijn recente lijsten vermijden (aantal lijsten)",
+  "W_AVOID_HINT": "0 = uit. Nummers uit je laatst opgeslagen lijsten worden alleen opnieuw gebruikt als er niet genoeg andere passende nummers zijn.",
+  "W_RECENT_LEFT": "{n} passende nummers zijn weggelaten omdat ze in je recente lijsten stonden.",
+  "W_RECENT_USED": "Er waren niet genoeg nieuwe nummers, dus {n} nummers uit recente lijsten zijn gebruikt.",
+  "W_FORGET": "Recente lijsten vergeten",
+  "W_FORGOT": "Recente lijsten vergeten."
 }

@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Playlist nenalezen",
   "W_PL_LIST": "Existující playlisty: {n}",
   "W_PL_NONE": "Zatím žádné playlisty",
-  "W_PL_SHOW": "Zobrazit existující playlisty"
+  "W_PL_SHOW": "Zobrazit existující playlisty",
+  "W_AVOID": "Vyhnout se skladbám z mých posledních seznamů (počet seznamů)",
+  "W_AVOID_HINT": "0 = vypnuto. Skladby z naposledy uložených seznamů se použijí znovu, jen když není dost jiných odpovídajících skladeb.",
+  "W_RECENT_LEFT": "Vynecháno odpovídajících skladeb: {n}, protože byly ve vašich posledních seznamech.",
+  "W_RECENT_USED": "Nebylo dost nových skladeb, proto bylo použito {n} skladeb z posledních seznamů.",
+  "W_FORGET": "Zapomenout poslední seznamy",
+  "W_FORGOT": "Poslední seznamy byly zapomenuty."
 }

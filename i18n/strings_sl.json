@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Seznama ni bilo mogoče najti",
   "W_PL_LIST": "Obstoječi seznami: {n}",
   "W_PL_NONE": "Še ni seznamov predvajanja",
-  "W_PL_SHOW": "Pokaži obstoječe sezname"
+  "W_PL_SHOW": "Pokaži obstoječe sezname",
+  "W_AVOID": "Izogibaj se skladbam z mojih nedavnih seznamov (število seznamov)",
+  "W_AVOID_HINT": "0 = izklopljeno. Skladbe z zadnjih shranjenih seznamov se znova uporabijo le, če ni dovolj drugih ustreznih skladb.",
+  "W_RECENT_LEFT": "Izpuščenih ustreznih skladb: {n}, ker so bile na vaših nedavnih seznamih.",
+  "W_RECENT_USED": "Ni bilo dovolj novih skladb, zato je bilo uporabljenih {n} skladb z nedavnih seznamov.",
+  "W_FORGET": "Pozabi nedavne sezname",
+  "W_FORGOT": "Nedavni seznami so pozabljeni."
 }

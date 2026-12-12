@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Oynatma listesi bulunamadı",
   "W_PL_LIST": "Mevcut oynatma listeleri: {n}",
   "W_PL_NONE": "Henüz oynatma listesi yok",
-  "W_PL_SHOW": "Mevcut oynatma listelerini göster"
+  "W_PL_SHOW": "Mevcut oynatma listelerini göster",
+  "W_AVOID": "Son listelerimdeki parçalardan kaçın (liste sayısı)",
+  "W_AVOID_HINT": "0 = kapalı. Son kaydedilen listelerinizdeki parçalar, başka eşleşen yeterli parça yoksa yeniden kullanılır.",
+  "W_RECENT_LEFT": "Son listelerinizde bulundukları için {n} eşleşen parça dışarıda bırakıldı.",
+  "W_RECENT_USED": "Yeterli yeni parça yoktu, bu yüzden son listelerden {n} parça kullanıldı.",
+  "W_FORGET": "Son listeleri unut",
+  "W_FORGOT": "Son listeler unutuldu."
 }

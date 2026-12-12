@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Playlist nicht gefunden",
   "W_PL_LIST": "Vorhandene Playlists: {n}",
   "W_PL_NONE": "Noch keine Playlists vorhanden",
-  "W_PL_SHOW": "Vorhandene Playlists anzeigen"
+  "W_PL_SHOW": "Vorhandene Playlists anzeigen",
+  "W_AVOID": "Titel aus meinen letzten Listen vermeiden (Anzahl Listen)",
+  "W_AVOID_HINT": "0 = aus. Titel Ihrer zuletzt gespeicherten Listen werden nur wieder verwendet, wenn nicht genug andere passende Titel vorhanden sind.",
+  "W_RECENT_LEFT": "{n} passende Titel wurden ausgelassen, weil sie in Ihren letzten Listen vorkamen.",
+  "W_RECENT_USED": "Es gab nicht genug neue Titel, daher wurden {n} Titel aus den letzten Listen verwendet.",
+  "W_FORGET": "Letzte Listen vergessen",
+  "W_FORGOT": "Die letzten Listen wurden vergessen."
 }

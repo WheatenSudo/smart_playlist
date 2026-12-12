@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Spellistan hittades inte",
   "W_PL_LIST": "Befintliga spellistor: {n}",
   "W_PL_NONE": "Inga spellistor ännu",
-  "W_PL_SHOW": "Visa befintliga spellistor"
+  "W_PL_SHOW": "Visa befintliga spellistor",
+  "W_AVOID": "Undvik spår från mina senaste listor (antal listor)",
+  "W_AVOID_HINT": "0 = av. Spår från dina senast sparade listor används bara igen om det inte finns tillräckligt många andra matchande spår.",
+  "W_RECENT_LEFT": "{n} matchande spår utelämnades eftersom de fanns i dina senaste listor.",
+  "W_RECENT_USED": "Det fanns inte tillräckligt många nya spår, så {n} spår från senaste listorna användes.",
+  "W_FORGET": "Glöm senaste listorna",
+  "W_FORGOT": "De senaste listorna glömdes."
 }

@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Popis nije pronađen",
   "W_PL_LIST": "Postojeći popisi: {n}",
   "W_PL_NONE": "Još nema popisa",
-  "W_PL_SHOW": "Prikaži postojeće popise"
+  "W_PL_SHOW": "Prikaži postojeće popise",
+  "W_AVOID": "Izbjegavaj pjesme iz mojih nedavnih popisa (broj popisa)",
+  "W_AVOID_HINT": "0 = isključeno. Pjesme iz zadnje spremljenih popisa ponovno se koriste samo ako nema dovoljno drugih odgovarajućih pjesama.",
+  "W_RECENT_LEFT": "Izostavljeno je odgovarajućih pjesama: {n}, jer su bile u vašim nedavnim popisima.",
+  "W_RECENT_USED": "Nije bilo dovoljno novih pjesama, pa je upotrijebljeno {n} pjesama iz nedavnih popisa.",
+  "W_FORGET": "Zaboravi nedavne popise",
+  "W_FORGOT": "Nedavni popisi su zaboravljeni."
 }

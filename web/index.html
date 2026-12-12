@@ -173,8 +173,10 @@ footer pre { white-space: pre-wrap; background: var(--card); border: 1px solid v
       <label><span data-i18n="MPAL">Max tracks per album</span><input type="number" id="mpal" min="0"></label>
       <label><span data-i18n="MAPA">Max albums per artist</span><input type="number" id="mapa" min="0"></label>
       <label><span data-i18n="MINLEN">Minimum track length (seconds)</span><input type="number" id="minlen" min="0"></label>
+      <label><span data-i18n="AVOID">Avoid tracks from my recent lists (number of lists)</span><input type="number" id="avoid" min="0" max="20"></label>
     </div>
     <div class="hint" data-i18n="ZERO_HINT">0 = no limit.</div>
+    <div class="hint"><span data-i18n="AVOID_HINT">0 = off. Tracks from your last saved lists are only used again when there are not enough other matching tracks.</span> <button type="button" class="link" id="forget" data-i18n="FORGET">Forget recent lists</button></div>
     <label class="check"><input type="checkbox" id="spread"> <span data-i18n="SPREAD">Avoid the same artist back to back</span></label>
   </section>
 
@@ -487,6 +489,7 @@ footer pre { white-space: pre-wrap; background: var(--card); border: 1px solid v
     $('mpal').value = r.max_per_album;
     $('mapa').value = r.max_albums_per_artist;
     $('minlen').value = r.min_duration;
+    $('avoid').value = r.avoid_recent;
     $('spread').checked = !!r.spread_artists;
     $('plName').value = r.playlist_name || 'Smart Playlist';
 
@@ -514,7 +517,7 @@ footer pre { white-space: pre-wrap; background: var(--card); border: 1px solid v
       genres: inc, exclude_genres: exc, genre_contains: $('loose').checked,
       year_from: intOf('yf', 0), year_to: intOf('yt', 0), original_year: $('origYear').checked,
       track_count: intOf('count', 50), max_per_artist: intOf('mpa', 0), max_per_album: intOf('mpal', 0),
-      max_albums_per_artist: intOf('mapa', 0), min_duration: intOf('minlen', 0), spread_artists: $('spread').checked,
+      max_albums_per_artist: intOf('mapa', 0), min_duration: intOf('minlen', 0), avoid_recent: intOf('avoid', 0), spread_artists: $('spread').checked,
       playlist_name: $('plName').value
     };
   }
@@ -556,6 +559,8 @@ footer pre { white-space: pre-wrap; background: var(--card); border: 1px solid v
     var line = T('STATS', { tracks: st.tracks, artists: st.artists, albums: st.albums });
     var small = T('PICKED', { n: fmt(st.candidates) });
     if (st.tracks < r.wanted) small = T('ONLY', { tracks: st.tracks, wanted: r.wanted }) + ' ' + small;
+    if (r.recent && r.recent.left > 0) small += ' ' + T('RECENT_LEFT', { n: fmt(r.recent.left) });
+    if (r.recent && r.recent.used > 0) small += ' ' + T('RECENT_USED', { n: fmt(r.recent.used) });
     $('stats').textContent = '';
     $('stats').appendChild(document.createTextNode(line));
     $('stats').appendChild(el('small', { text: small }));
@@ -666,6 +671,9 @@ footer pre { white-space: pre-wrap; background: var(--card); border: 1px solid v
       var it = $('plPanel').querySelectorAll('.combo-item')[plActive];
       if (it) pickPlaylist(it.getAttribute('title'));
     }
+  });
+  $('forget').addEventListener('click', function () {
+    api('POST', '/api/history/clear', {}).then(function () { notice(T('FORGOT'), 'ok'); }).catch(function (e) { notice(friendly(e), 'err'); });
   });
   $('gen').addEventListener('click', generate);
   $('reroll').addEventListener('click', generate);

@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-12
+### Added
+- **Avoid tracks from recent lists.** New setting *Avoid tracks from my recent lists (number of lists)* in the Limits box
+  (default 3, 0 = off). The tracks of your last saved lists are remembered and left out of new lists. It is a soft rule:
+  fresh tracks are picked first, and tracks from recent lists are only used to fill up a list when there are not enough
+  other matching tracks, so a narrow selection still gives a full list.
+- Only saved lists count (**Save playlist**, **Save & play**, and the Volumio button **Generate again and play**);
+  previews and re-rolls are never remembered. Up to the last 20 lists are kept in `history.json`, also across Volumio restarts.
+- The preview says how many matching tracks were left out and how many repeats were needed.
+- **Forget recent lists** link to clear the memory.
+- New texts in all 20 languages.
+
 ## [2.1.1] - 2026-12-12
 ### Fixed
 - The playlist name field only suggested playlists that matched the text already typed (the browser's built-in suggestion

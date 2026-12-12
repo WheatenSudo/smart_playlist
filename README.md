@@ -27,11 +27,10 @@ the playlist when you press **Save**. It is saved as a normal Volumio playlist (
 On the Volumio device (SSH):
 
 ```bash
-git clone https://github.com/<your-user>/volumio-smart-playlist.git
+git clone https://github.com/WheatenSudo/smart_playlist.git
 cd smart_playlist
 volumio plugin install
 ```
-
 update:
 ```bash
 cd ~
@@ -83,6 +82,30 @@ playlist gets a number added (`Name (2)`) unless you tick **Replace the existing
 | **Generate again and play** | Builds a new list with the rules from the page and refreshes the last playlist, then plays it. |
 | **Play last playlist** | Plays the last saved playlist without regenerating. |
 | **Test library access** | Asks your MPD a few simple questions (genre list, genre counts, a sample search) and shows the answers. |
+
+## Variety: a different list every time
+
+Every run builds a **new random list**: all matching tracks are shuffled, the playlist is picked from the shuffled order
+(applying your limits), and the order is shuffled again so the same artist doesn't play twice in a row. **Re-roll**,
+**Generate preview** and **Generate again and play** each give a different result, also after a Volumio restart.
+
+To keep consecutive lists from overlapping, the plugin can also **avoid tracks from your recent lists**:
+
+- The setting **Avoid tracks from my recent lists (number of lists)** is in the *Limits* box. Default **3**, `0` = off.
+- Only lists you **save** are remembered (**Save playlist**, **Save & play** and the Volumio button **Generate again and
+  play**). Previews and re-rolls are never remembered, so trying out lists doesn't use up your library. Up to the last 20
+  saved lists are kept (`history.json` in the plugin's configuration folder).
+- It is a **soft rule**: fresh tracks are always picked first, and tracks from recent lists are only used to fill up a list
+  when there are not enough other matching tracks. A narrow selection (say, one genre in one decade) therefore still gives a
+  full list, just with repeats.
+- The preview tells you what happened, for example *"6 matching tracks were left out because they were in your recent
+  lists. There were not enough fresh tracks, so 4 tracks from recent lists were used."*
+- **Forget recent lists** (next to the explanation) clears the memory.
+
+![Recent lists](docs/recent-lists.png)
+
+How much variety you get depends on how many tracks match: with a large library and wide rules, consecutive lists share
+almost nothing; with very narrow rules the same few tracks come back in a different mix and order.
 
 ## Languages
 

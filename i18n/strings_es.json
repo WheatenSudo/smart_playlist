@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Lista no encontrada",
   "W_PL_LIST": "Listas existentes: {n}",
   "W_PL_NONE": "Aún no hay listas",
-  "W_PL_SHOW": "Mostrar las listas existentes"
+  "W_PL_SHOW": "Mostrar las listas existentes",
+  "W_AVOID": "Evitar canciones de mis listas recientes (número de listas)",
+  "W_AVOID_HINT": "0 = desactivado. Las canciones de tus últimas listas guardadas solo se vuelven a usar si no hay suficientes canciones coincidentes distintas.",
+  "W_RECENT_LEFT": "Se dejaron fuera {n} canciones coincidentes porque estaban en tus listas recientes.",
+  "W_RECENT_USED": "No había suficientes canciones nuevas, así que se usaron {n} canciones de listas recientes.",
+  "W_FORGET": "Olvidar listas recientes",
+  "W_FORGOT": "Se olvidaron las listas recientes."
 }

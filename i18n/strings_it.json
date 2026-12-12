@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Playlist non trovata",
   "W_PL_LIST": "Playlist esistenti: {n}",
   "W_PL_NONE": "Nessuna playlist esistente",
-  "W_PL_SHOW": "Mostra le playlist esistenti"
+  "W_PL_SHOW": "Mostra le playlist esistenti",
+  "W_AVOID": "Evita i brani delle mie liste recenti (numero di liste)",
+  "W_AVOID_HINT": "0 = disattivato. I brani delle ultime liste salvate vengono riutilizzati solo se non ci sono abbastanza altri brani corrispondenti.",
+  "W_RECENT_LEFT": "{n} brani corrispondenti sono stati esclusi perché erano nelle tue liste recenti.",
+  "W_RECENT_USED": "Non c’erano abbastanza brani nuovi, quindi sono stati usati {n} brani delle liste recenti.",
+  "W_FORGET": "Dimentica le liste recenti",
+  "W_FORGOT": "Le liste recenti sono state dimenticate."
 }

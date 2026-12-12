@@ -38,6 +38,7 @@ var PAGE_SIZE = 1000;                 // MPD results are fetched in pages to sta
 var GENRE_CACHE_MS = 10 * 60 * 1000;
 var MAX_BODY = 200 * 1024;
 var MAX_PREVIEWS = 10;
+var HISTORY_MAX = 20;                // how many saved lists are remembered at most
 var PLUGIN_ROUTE = '/plugin/miscellanea-smart_playlist';   // the plugin's settings page inside the Volumio web interface
 var KEEP_TAGS = { file: 1, Artist: 1, AlbumArtist: 1, Album: 1, Title: 1, Track: 1, Date: 1,
   OriginalDate: 1, Genre: 1, Time: 1, duration: 1, songs: 1 };
@@ -54,6 +55,7 @@ var DEFAULTS = {
   max_per_album: 2,
   max_albums_per_artist: 2,
   min_duration: 0,
+  avoid_recent: 3,
   spread_artists: true,
   playlist_name: 'Smart Playlist',
   web_port: 3410
@@ -69,6 +71,7 @@ function ControllerSmartPlaylist(context) {
   this.last = null;
   this.busy = false;
   this.previews = {};
+  this.history = [];
   this.genreCache = null;
   this.genrePending = null;
   this.server = null;
@@ -81,6 +84,7 @@ ControllerSmartPlaylist.prototype.onVolumioStart = function () {
   var configFile = this.commandRouter.pluginManager.getConfigurationFile(this.context, 'config.json');
   try { this.config.loadFile(configFile); } catch (e) { this.log('Could not load config, using defaults: ' + e); }
   this.loadLast();
+  this.loadHistory();
   return libQ.resolve();
 };
 
@@ -174,6 +178,42 @@ ControllerSmartPlaylist.prototype.loadLast = function () {
   try { this.last = JSON.parse(fs.readFileSync(path.join(dir, 'last.json'), 'utf8')); } catch (e) { /* none yet */ }
 };
 
+// The tracks of the lists you saved recently, so new lists can steer clear of them. Stored in history.json.
+ControllerSmartPlaylist.prototype.loadHistory = function () {
+  var dir = this.dataDir();
+  if (!dir) return;
+  try {
+    var h = JSON.parse(fs.readFileSync(path.join(dir, 'history.json'), 'utf8'));
+    if (Array.isArray(h)) {
+      this.history = h.filter(function (e) { return e && Array.isArray(e.files); }).slice(-HISTORY_MAX);
+    }
+  } catch (e) { /* none yet */ }
+};
+
+ControllerSmartPlaylist.prototype.saveHistory = function () {
+  var dir = this.dataDir();
+  if (!dir) return;
+  try { fs.writeFileSync(path.join(dir, 'history.json'), JSON.stringify(this.history)); } catch (e) { /* ignore */ }
+};
+
+ControllerSmartPlaylist.prototype.recordHistory = function (name, tracks) {
+  this.history.push({ at: Date.now(), name: name, files: tracks.map(function (t) { return t.file; }) });
+  while (this.history.length > HISTORY_MAX) this.history.shift();
+  this.saveHistory();
+};
+
+ControllerSmartPlaylist.prototype.clearHistory = function () {
+  this.history = [];
+  this.saveHistory();
+};
+
+// Set of files that were in the last `n` saved lists.
+ControllerSmartPlaylist.prototype.recentFiles = function (n) {
+  var set = {};
+  this.history.slice(-n).forEach(function (e) { e.files.forEach(function (f) { set[f] = 1; }); });
+  return set;
+};
+
 ControllerSmartPlaylist.prototype.saveLast = function () {
   var dir = this.dataDir();
   if (!dir) return;
@@ -232,6 +272,7 @@ function normalizeRules(input, base) {
     max_per_album: toInt(pick('max_per_album'), DEFAULTS.max_per_album, 0, 1000),
     max_albums_per_artist: toInt(pick('max_albums_per_artist'), DEFAULTS.max_albums_per_artist, 0, 1000),
     min_duration: toInt(pick('min_duration'), 0, 0, 3600),
+    avoid_recent: toInt(pick('avoid_recent'), DEFAULTS.avoid_recent, 0, HISTORY_MAX),
     spread_artists: toBool(pick('spread_artists'), DEFAULTS.spread_artists),
     playlist_name: String(pick('playlist_name') || DEFAULTS.playlist_name).trim() || DEFAULTS.playlist_name
   };
@@ -518,6 +559,11 @@ function selectTracks(tracks, rules) {
   var perArtist = {}, perAlbum = {}, albumsOf = {}, songs = {};
   var out = [];
   shuffle(tracks);
+  if (rules.avoid_recent > 0) {         // fresh tracks first; tracks from recent lists only fill up what the fresh ones cannot
+    var fresh = [], recent = [];
+    tracks.forEach(function (t) { (t.recent ? recent : fresh).push(t); });
+    tracks = fresh.concat(recent);
+  }
   for (var i = 0; i < tracks.length && out.length < wanted; i++) {
     var t = tracks[i];
     if (songs[t.songKey]) continue;                                   // same song twice (single + album version)
@@ -579,9 +625,18 @@ ControllerSmartPlaylist.prototype.buildList = async function (rules) {
     return true;
   });
   var candidates = tracks.length;
+  var recentCount = 0;
+  if (rules.avoid_recent > 0 && this.history.length) {
+    var recent = this.recentFiles(rules.avoid_recent);
+    tracks.forEach(function (t) { if (recent[t.file]) { t.recent = true; recentCount++; } });
+  }
   var picked = selectTracks(tracks, rules);
+  var recentUsed = picked.filter(function (t) { return t.recent; }).length;
   if (rules.spread_artists) picked = spreadArtists(picked);
-  return { tracks: picked, stats: statsOf(picked, candidates), fetched: records.length };
+  return {
+    tracks: picked, stats: statsOf(picked, candidates), fetched: records.length,
+    recent: { left: Math.max(0, recentCount - recentUsed), used: recentUsed }
+  };
 };
 
 ControllerSmartPlaylist.prototype.safeName = function (name) {
@@ -648,6 +703,7 @@ ControllerSmartPlaylist.prototype.savePlaylist = function (tracks, wanted, repla
   if (match && replace) { name = match; replaced = true; }
   else if (match) { name = this.uniqueName(base); renamed = true; }
   this.writePlaylist(name, tracks);
+  this.recordHistory(name, tracks);
 
   var st = statsOf(tracks, candidates || tracks.length);
   this.last = { name: name, tracks: st.tracks, artists: st.artists, albums: st.albums, candidates: st.candidates, at: Date.now() };
@@ -939,6 +995,7 @@ ControllerSmartPlaylist.prototype.handleHttp = async function (req, res) {
       if (route === '/api/generate') return sendJson(res, 200, await this.apiGenerate(body));
       if (route === '/api/save') return sendJson(res, 200, await this.apiSave(body));
       if (route === '/api/play') return sendJson(res, 200, this.apiPlay(body));
+      if (route === '/api/history/clear') { this.clearHistory(); return sendJson(res, 200, { cleared: true }); }
     } catch (e) {
       this.log('API ' + route + ' failed: ' + (e.message || e));
       return sendJson(res, e.status || 500, { error: e.message || String(e), code: e.apiCode });
@@ -992,6 +1049,7 @@ ControllerSmartPlaylist.prototype.apiState = async function (refresh, host, lang
   return {
     version: this.version(),
     lang: lang,
+    historyLists: this.history.length,
     strings: this.pageStrings(lang),
     settingsUrl: this.settingsUrl(String(host || '').replace(/:\d+$/, ''), await this.volumioUiPort()),
     rules: rules,
@@ -1014,6 +1072,7 @@ ControllerSmartPlaylist.prototype.apiGenerate = async function (body) {
     return {
       id: id,
       stats: built.stats,
+      recent: built.recent,
       wanted: rules.track_count,
       tracks: built.tracks.map(function (t) {
         return { artist: t.artist, title: t.title, album: t.album, year: t.year, seconds: Math.round(t.seconds) };

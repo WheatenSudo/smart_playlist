@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Nie znaleziono playlisty",
   "W_PL_LIST": "Istniejące playlisty: {n}",
   "W_PL_NONE": "Brak istniejących playlist",
-  "W_PL_SHOW": "Pokaż istniejące playlisty"
+  "W_PL_SHOW": "Pokaż istniejące playlisty",
+  "W_AVOID": "Unikaj utworów z moich ostatnich list (liczba list)",
+  "W_AVOID_HINT": "0 = wyłączone. Utwory z ostatnio zapisanych list są używane ponownie tylko wtedy, gdy brakuje innych pasujących utworów.",
+  "W_RECENT_LEFT": "Pominięto pasujące utwory: {n}, ponieważ były na Twoich ostatnich listach.",
+  "W_RECENT_USED": "Zabrakło nowych utworów, więc użyto {n} utworów z ostatnich list.",
+  "W_FORGET": "Zapomnij ostatnie listy",
+  "W_FORGOT": "Ostatnie listy zostały zapomniane."
 }

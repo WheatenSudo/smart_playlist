@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "Playlist não encontrada",
   "W_PL_LIST": "Playlists existentes: {n}",
   "W_PL_NONE": "Ainda não existem playlists",
-  "W_PL_SHOW": "Mostrar as playlists existentes"
+  "W_PL_SHOW": "Mostrar as playlists existentes",
+  "W_AVOID": "Evitar faixas das minhas listas recentes (número de listas)",
+  "W_AVOID_HINT": "0 = desligado. As faixas das suas últimas listas guardadas só voltam a ser usadas se não houver outras faixas correspondentes suficientes.",
+  "W_RECENT_LEFT": "{n} faixas correspondentes foram deixadas de fora porque estavam nas suas listas recentes.",
+  "W_RECENT_USED": "Não havia faixas novas suficientes, por isso foram usadas {n} faixas de listas recentes.",
+  "W_FORGET": "Esquecer listas recentes",
+  "W_FORGOT": "As listas recentes foram esquecidas."
 }

@@ -97,5 +97,11 @@
   "E_NOT_FOUND": "A lista nem található",
   "W_PL_LIST": "Meglévő listák: {n}",
   "W_PL_NONE": "Még nincs lejátszási lista",
-  "W_PL_SHOW": "Meglévő listák megjelenítése"
+  "W_PL_SHOW": "Meglévő listák megjelenítése",
+  "W_AVOID": "Az utóbbi listáimon szereplő számok kerülése (listák száma)",
+  "W_AVOID_HINT": "0 = ki. Az utoljára mentett listák számai csak akkor kerülnek vissza, ha nincs elég más egyező szám.",
+  "W_RECENT_LEFT": "{n} egyező szám kimaradt, mert szerepelt a legutóbbi listáidon.",
+  "W_RECENT_USED": "Nem volt elég új szám, ezért {n} számot használtunk a legutóbbi listákról.",
+  "W_FORGET": "Legutóbbi listák elfelejtése",
+  "W_FORGOT": "A legutóbbi listák elfelejtve."
 }
